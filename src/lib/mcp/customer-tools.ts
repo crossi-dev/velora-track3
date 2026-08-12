@@ -1,9 +1,13 @@
 // src/lib/mcp/customer-tools.ts — Stateful customer MCP tool registrations.
 //
-// Registers three tenant-scoped customer tools on a McpServer instance:
-//   - find_customer    : search customers by name and/or phone (READ).
-//   - upsert_customer  : create or update a customer matched by id or phone (LIGHT WRITE).
-//   - delete_customer  : delete a customer (guarded: blocked when history records exist).
+// Registers four tenant-scoped customer tools on a McpServer instance:
+//   - find_customer       : search customers by name and/or phone (READ).
+//   - upsert_customer     : create or update a customer matched by id or phone (LIGHT WRITE).
+//   - delete_customer     : delete a customer (guarded: blocked when history records exist).
+//   - list_contact_leads  : classifies which of a GIVEN list of contacts qualify as leads
+//                           (pure filter — no Lead/CRM DB table exists in this deployment;
+//                           operates only on the contacts array passed in the call, typically
+//                           sourced from a prior find_customer result).
 //
 // These tools require a resolved businessId (from the auth gate) and are only
 // registered when one is provided.
@@ -29,6 +33,7 @@ import { z } from "zod";
 import type { CustomerBackend } from "./_lib/customer-backend.port";
 import { createCustomerBackend } from "./_lib/customer-backend.factory";
 import { errResponse } from "./_lib/mcp-responses";
+import { classifyLeads } from "./_lib/contact-leads";
 
 // ── Registration helper ───────────────────────────────────────────────────────
 
@@ -225,6 +230,60 @@ export function registerCustomerTools(
         if (message === "CUSTOMER_NOT_FOUND") return errResponse("CUSTOMER_NOT_FOUND", "Customer not found in this business.");
         return errResponse("DELETE_CUSTOMER_ERROR", message);
       }
+    },
+  );
+
+  // ── Tool: list_contact_leads ───────────────────────────────────────────────
+  server.registerTool(
+    "list_contact_leads",
+    {
+      title: "List contact leads",
+      description:
+        "Use this to filter a list of contacts (e.g. the results of `find_customer`, or " +
+        "a list the owner pastes in) down to the ones worth following up on as leads. " +
+        "IMPORTANT: this operates ONLY on the `contacts` array passed in this call — " +
+        "there is no lead/CRM database in this deployment, so it does NOT query anything " +
+        "live. A contact qualifies as a lead when hasPurchased is not exactly true, OR " +
+        "when it carries an explicit \"lead\"/\"prospect\" tag (case-insensitive) even if " +
+        "it already purchased. Optional filters narrow further.",
+      inputSchema: {
+        contacts: z
+          .array(
+            z.object({
+              name: z.string().describe("Contact display name."),
+              phone: z.string().optional().describe("Contact phone number (optional)."),
+              email: z.string().optional().describe("Contact email address (optional)."),
+              hasPurchased: z
+                .boolean()
+                .optional()
+                .describe("True when this contact has an on-record purchase. Absent/false = not yet a customer."),
+              tags: z.array(z.string()).optional().describe("Free-form tags on this contact (e.g. [\"lead\", \"vip\"])."),
+            }),
+          )
+          .describe("The contact list to classify — evaluated as given, not fetched from any database."),
+        requirePhone: z
+          .boolean()
+          .optional()
+          .describe("When true, only include leads that have a phone number on file."),
+        requireEmail: z
+          .boolean()
+          .optional()
+          .describe("When true, only include leads that have an email on file."),
+        leadTags: z
+          .array(z.string())
+          .optional()
+          .describe("Override the default [\"lead\", \"prospect\"] tag set used to flag a lead regardless of hasPurchased."),
+      },
+      // Spec ToolAnnotations: https://modelcontextprotocol.io/specification/2025-06-18/schema
+      annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => {
+      const result = classifyLeads(args.contacts, {
+        requirePhone: args.requirePhone,
+        requireEmail: args.requireEmail,
+        leadTags: args.leadTags,
+      });
+      return { content: [{ type: "text" as const, text: JSON.stringify(result) }] };
     },
   );
 }

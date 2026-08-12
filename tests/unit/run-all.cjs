@@ -168,6 +168,7 @@ require("./to-afip-date.test.cjs");
 require("./afip-qr.test.cjs");
 require("./consultar-comprobante.test.cjs");
 require("./consultar-padron.test.cjs");
+require("./contact-leads.test.cjs");
 require("./session-version.test.cjs");
 require("./oca-adapter.test.cjs");
 require("./oca-preflight.test.cjs");
