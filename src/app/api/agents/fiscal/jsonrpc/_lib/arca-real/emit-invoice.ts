@@ -233,7 +233,7 @@ export function resolveInvoiceType(
  * Maps the human-friendly tipo ("A" | "B" | "C") to the WSFE TipoComprobante code.
  * Monotributistas MUST use type C (11).
  */
-function mapTipo(
+export function mapTipo(
   tipo: "A" | "B" | "C",
   condicionIva: ArcaCredential["condicionIva"],
 ): EmitInvoiceInput["tipoComprobante"] {
@@ -253,7 +253,7 @@ function mapTipo(
  *   B + credito → 8 (NC B), B + debito → 7 (ND B)
  *   C + credito → 13 (NC C), C + debito → 12 (ND C)
  */
-function mapNoteTipo(
+export function mapNoteTipo(
   tipo: "A" | "B" | "C",
   kind: "credito" | "debito",
   condicionIva: ArcaCredential["condicionIva"],
