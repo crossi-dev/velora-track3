@@ -161,15 +161,17 @@ describe("sales tools — registration", () => {
     } finally { await cleanup(); }
   });
 
-  it("total tool count is 49", async () => {
+  it("total tool count is 60", async () => {
     const { client, cleanup } = await buildConnectedClient("biz-count-001");
     try {
       const result = await client.listTools();
-      // 48 stateful (open_business_overview folds Cliente 360/Cerrar el día/Reposición/
+      // 55 stateful (open_business_overview folds Cliente 360/Cerrar el día/Reposición/
       // Dashboard into ONE tool with fullscreen tabs instead of a separate open_business_panel;
-      // open_shipment_prep also included; no fiado tools in this business) + 1 pure
-      // (validate_cuit) = 49
-      expect(result.tools).toHaveLength(49);
+      // open_shipment_prep also included; no fiado tools in this business; includes the
+      // 6 fiscal descriptor/builder tools and list_contact_leads added alongside
+      // get_fiscal_readiness/emit_invoice/emit_nota/find_customer/upsert_customer) + 5 pure
+      // (validate_cuit, validate_cuil, validate_cbu, format_ars, parse_ar_amount) = 60
+      expect(result.tools).toHaveLength(60);
     } finally { await cleanup(); }
   });
 });

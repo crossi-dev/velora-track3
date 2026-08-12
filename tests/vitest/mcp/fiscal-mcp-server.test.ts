@@ -252,12 +252,16 @@ describe("buildVeloraMcpServer — server name", () => {
 // ── tools/list ─────────────────────────────────────────────────────────────────
 
 describe("buildVeloraMcpServer — tools/list", () => {
-  it("registers exactly one tool when no businessId is provided", async () => {
+  it("registers the five pure tools when no businessId is provided", async () => {
     const { client, cleanup } = await buildConnectedClient();
     try {
       const result = await client.listTools();
       const names = result.tools.map((t) => t.name).sort();
       expect(names).toEqual([
+        "format_ars",
+        "parse_ar_amount",
+        "validate_cbu",
+        "validate_cuil",
         "validate_cuit",
       ]);
     } finally {
@@ -265,13 +269,14 @@ describe("buildVeloraMcpServer — tools/list", () => {
     }
   });
 
-  it("registers forty-nine tools when a businessId is provided", async () => {
+  it("registers sixty tools when a businessId is provided", async () => {
     const { client, cleanup } = await buildConnectedClient("biz-001");
     try {
       const result = await client.listTools();
       const names = result.tools.map((t) => t.name).sort();
       expect(names).toEqual([
         "adjust_stock",
+        "build_afip_qr",
         "bulk_price_update",
         "caja_ciclo_caja",
         "caja_consultar_saldo",
@@ -280,6 +285,8 @@ describe("buildVeloraMcpServer — tools/list", () => {
         "connect_pedidosya",
         "connect_whatsapp",
         "connection_status",
+        "consultar_comprobante",
+        "consultar_padron",
         "create_product",
         "create_purchase_request",
         "create_shipment",
@@ -288,14 +295,17 @@ describe("buildVeloraMcpServer — tools/list", () => {
         "delete_customer",
         "delete_product",
         "delete_supplier",
+        "describe_invoice_type",
         "edit_product",
         "edit_supplier",
         "emit_invoice",
         "emit_nota",
         "find_customer",
+        "format_ars",
         "get_fiscal_readiness",
         "get_package_profile",
         "get_payment_intent_status",
+        "list_contact_leads",
         "list_suppliers",
         "open_business_overview",
         "open_caja_status",
@@ -307,6 +317,7 @@ describe("buildVeloraMcpServer — tools/list", () => {
         "open_pending_orders",
         "open_sale_confirm",
         "open_shipment_prep",
+        "parse_ar_amount",
         "query_catalog",
         "query_sales",
         "quote_shipping",
@@ -315,10 +326,14 @@ describe("buildVeloraMcpServer — tools/list", () => {
         "return_sale",
         "send_whatsapp_template",
         "send_whatsapp_text",
+        "split_iva",
         "stock_load",
+        "to_afip_date",
         "track_shipment",
         "upload_catalog",
         "upsert_customer",
+        "validate_cbu",
+        "validate_cuil",
         "validate_cuit",
       ]);
     } finally {

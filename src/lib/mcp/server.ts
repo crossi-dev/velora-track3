@@ -1,10 +1,14 @@
 // src/lib/mcp/server.ts — Velora MCP server factory.
 //
-// Exposes 15 tool packs (49 tools, 48 live in prod — connect_tiendanube hidden until
+// Exposes 15 tool packs (60 tools, 59 live in prod — connect_tiendanube hidden until
 // TIENDANUBE_CLIENT_ID and TIENDANUBE_CLIENT_SECRET env vars are configured) over the
 // Model Context Protocol:
 //   Pure (always-on):
 //   - validate_cuit        : CUIT/CUIL validation (no I/O)
+//   - validate_cuil        : CUIL-specific validation — rejects legal-entity CUITs (no I/O)
+//   - validate_cbu         : Argentine CBU (bank account code) validation (no I/O)
+//   - format_ars           : formats a numeric amount as an ARS currency string (no I/O)
+//   - parse_ar_amount      : parses an Argentine-formatted amount string into a number (no I/O)
 //   Stateful (require verified businessId):
 //   - fiscal pack          : get_fiscal_readiness, emit_invoice, emit_nota
 //   - payments pack        : get_payment_intent_status, open_payment_link_wizard,
@@ -46,6 +50,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { parseCuit, describePersonType } from "@/lib/cuit";
+import { validateCuil } from "@/lib/cuil";
+import { validateCbu } from "@/lib/cbu";
+import { formatARS } from "@/lib/format/money";
+import { parseARAmount } from "@/lib/parse-ar-amount";
 import { registerFiscalTools } from "./fiscal-tools";
 import { registerPaymentsTools } from "./payments-tools";
 import { registerLogisticaTools } from "./logistica-tools";
@@ -156,6 +164,116 @@ export async function buildVeloraMcpServer(businessId?: string, packs?: string[]
             text: JSON.stringify({ ...result, personTypeDescription: description }),
           },
         ],
+      };
+    },
+  );
+
+  // ── Tool: validate_cuil ────────────────────────────────────────────────────
+  server.registerTool(
+    "validate_cuil",
+    {
+      title: "Validate CUIL",
+      description:
+        "Use this instead of `validate_cuit` when the input is specifically supposed to be a " +
+        "person's CUIL (e.g. an employee identifier), not a business CUIT. " +
+        "Validates an Argentine CUIL number: applies the same AFIP mod-11 check-digit math " +
+        "as validate_cuit, but ALSO rejects any number whose prefix identifies a legal " +
+        "entity (30/33/34) — a CUIL only ever identifies an individual, so a syntactically " +
+        "correct company CUIT is still reported as valid:false with isLegalEntity:true. " +
+        "Accepts any format: raw digits, hyphened (20-12345678-9), or spaced.",
+      inputSchema: {
+        cuil: z.string().describe("CUIL in any format (digits, hyphens, or spaces)."),
+      },
+      // Spec ToolAnnotations: https://modelcontextprotocol.io/specification/2025-06-18/schema
+      annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => {
+      const result = validateCuil(args.cuil);
+      const description = describePersonType(result.personType);
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ ...result, personTypeDescription: description }),
+          },
+        ],
+      };
+    },
+  );
+
+  // ── Tool: validate_cbu ─────────────────────────────────────────────────────
+  server.registerTool(
+    "validate_cbu",
+    {
+      title: "Validate CBU",
+      description:
+        "Use this before saving or using a CBU (Argentine bank account code) for a payout, " +
+        "transfer, or supplier record. " +
+        "Validates an Argentine CBU (Clave Bancaria Uniforme, 22 digits). Independently " +
+        "checksums both blocks (bank+branch, and account number) using the public mod-10 " +
+        "verification algorithm. Returns parsed components (bankCode, branchCode, " +
+        "accountNumber) and whether each block's check digit is correct. " +
+        "Always returns a result — check the `valid` field.",
+      inputSchema: {
+        cbu: z.string().describe("CBU in any format (digits, hyphens, or spaces)."),
+      },
+      // Spec ToolAnnotations: https://modelcontextprotocol.io/specification/2025-06-18/schema
+      annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => {
+      const result = validateCbu(args.cbu);
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify(result) }],
+      };
+    },
+  );
+
+  // ── Tool: format_ars ───────────────────────────────────────────────────────
+  server.registerTool(
+    "format_ars",
+    {
+      title: "Format ARS amount",
+      description:
+        "Use this to render a numeric amount as an Argentine-peso currency string for a " +
+        "message, receipt, or summary shown to the owner or a customer. " +
+        "Formats a number as an ARS currency string with 2 decimal places and the " +
+        "standard es-AR grouping (e.g. 1500.5 → \"$1.500,50\").",
+      inputSchema: {
+        amount: z.number().describe("Numeric amount in ARS to format."),
+      },
+      // Spec ToolAnnotations: https://modelcontextprotocol.io/specification/2025-06-18/schema
+      annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => {
+      const formatted = formatARS(args.amount);
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify({ amount: args.amount, formatted }) }],
+      };
+    },
+  );
+
+  // ── Tool: parse_ar_amount ──────────────────────────────────────────────────
+  server.registerTool(
+    "parse_ar_amount",
+    {
+      title: "Parse Argentine amount",
+      description:
+        "Use this to turn free-text a customer or owner typed (\"$5.000\", \"5k\", \"1.234,56\") " +
+        "into a real number before doing arithmetic with it. " +
+        "Parses an Argentine-formatted amount string into a plain number. Handles " +
+        "'.' as thousands separator, ',' as decimal separator (es-AR convention), " +
+        "'k' suffixes (\"5k\" → 5000), and an optional leading \"$\". " +
+        "Returns { amount: number | null } — null means the text had no valid amount.",
+      inputSchema: {
+        text: z.string().describe("Raw text containing an amount, e.g. \"$5.000\", \"5k\", \"1.234,56\"."),
+      },
+      // Spec ToolAnnotations: https://modelcontextprotocol.io/specification/2025-06-18/schema
+      annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => {
+      const amount = parseARAmount(args.text);
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify({ amount }) }],
       };
     },
   );
