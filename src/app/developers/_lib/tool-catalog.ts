@@ -55,6 +55,7 @@ export const TOOL_PACKS: ToolPack[] = [
       { name: "adjust_stock" },
       { name: "bulk_price_update" },
       { name: "upload_catalog" },
+      { name: "connect_tiendanube" },
     ],
   },
   {
