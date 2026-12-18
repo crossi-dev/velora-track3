@@ -7,8 +7,8 @@
 | Track 3 entry points |  |
 |----------------------|--|
 | **Live demo (Spanish-first, EN toggle)** | https://somosvelora.com |
-| **Judge tour (always English)** | https://somosvelora.com/track3 — ⚠️ currently returns 404; the route is down while other pages on the site are up |
-| **Public agent card (A2A v0.3.0)** | https://somosvelora.com/.well-known/agent-card.json — ⚠️ currently returns 404; same outage as the judge tour route |
+| **Judge tour (always English)** | https://somosvelora.com/track3 |
+| **Public agent card (A2A v0.3.0)** | https://somosvelora.com/.well-known/agent-card.json |
 | **Submission writeup** | [docs/SUBMISSION_DESCRIPTION.md](./docs/SUBMISSION_DESCRIPTION.md) |
 | **Architecture diagram (Mermaid)** | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) |
 | **Contest Period scope delineation** | [docs/CONTEST_PERIOD_WORK.md](./docs/CONTEST_PERIOD_WORK.md) |
@@ -67,7 +67,7 @@ gemini mcp add velora \
   --header "X-Business-Id: cmpow3rq70009s601j07xgmf0"
 ```
 
-The `.gemini/settings.json` file at the repo root ships pre-configured with the live MCP endpoint and the demo `X-Business-Id`, but **not** a real key — that field is a placeholder (`REPLACE_WITH_YOUR_X_API_KEY`), since this is a sanitized public snapshot and a real key is never committed. Request one at [somosvelora.com](https://somosvelora.com) and drop it in. Once set, the key authenticates against `tools.somosvelora.com/api/mcp` (51 tools across 14 packs — 50 exposed in production; `connect_tiendanube` is hidden until `TIENDANUBE_CLIENT_ID`/`TIENDANUBE_CLIENT_SECRET` env vars are configured — source: `src/lib/mcp/server.ts`). A demo key is HMAC-scoped to the public demo tenant only — it cannot read or act on any other business.
+The `.gemini/settings.json` file at the repo root ships pre-configured with the live MCP endpoint and the demo `X-Business-Id`, but **not** a real key — that field is a placeholder (`REPLACE_WITH_YOUR_X_API_KEY`), since this is a sanitized public snapshot and a real key is never committed. Request one at [somosvelora.com](https://somosvelora.com) and drop it in. Once set, the key authenticates against `somosvelora.com/api/mcp` (62 tools registered, 61 live in production; `connect_tiendanube` is hidden until `TIENDANUBE_CLIENT_ID`/`TIENDANUBE_CLIENT_SECRET` env vars are configured — source: `src/lib/mcp/server.ts`). A demo key is HMAC-scoped to the public demo tenant only — it cannot read or act on any other business.
 
 ## Local Development
 
@@ -98,7 +98,7 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
 | 5 | Vertex Agent Engine | Reasoning Engine deployed via Python ADK SDK — calls live MCP tools (verified: `query_catalog` returns real data) | Deployed · verified (routing flag-gated) |
 | 6 | Grounding (Vertex AI Search) | Per-tenant Discovery Engine datastores — "bolso para la espalda" → Mochila; "para tomar mate" → Mate | LIVE |
 | 7 | RAG (pgvector) | Vertex `text-embedding-004` (768-dim) on Supabase Postgres for customer semantic recall — strict per-tenant isolation | Flag-gated (`USE_EMBEDDINGS`) |
-| 8 | B2B interoperability + MCP tool layer | Supervisor + 8 A2A sub-agents communicate over A2A v0.3.0 (Ed25519 signed JSON-RPC 2.0). The MCP server (51 tools, 14 packs) is the engine-agnostic tool layer — any MCP-compatible engine (TypeScript ADK, Python ADK on Agent Engine, or future engines) calls the same 51 tools via the same endpoint | LIVE |
+| 8 | B2B interoperability + MCP tool layer | Supervisor + 8 A2A sub-agents communicate over A2A v0.3.0 (Ed25519 signed JSON-RPC 2.0). The MCP server (62 tools registered, 61 live) is the engine-agnostic tool layer — any MCP-compatible engine (TypeScript ADK, Python ADK on Agent Engine, or future engines) calls the same 51 tools via the same endpoint | LIVE |
 
 ## Architecture
 
@@ -128,7 +128,7 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
     ▼      ▼                              ▼
 Supabase  Vertex AI Agent Engine     MCP Server
 Postgres  Python ADK AdkApp          tools.somosvelora.com/api/mcp
-primary   MCPToolset →               51 tools · 14 packs
+primary   MCPToolset →               62 tools · 61 live
           live MCP tools ──────────► engine-agnostic · HMAC auth
           (query_catalog ✓           [called by TS ADK + Python AE]
            register_sale ✓)
@@ -143,7 +143,7 @@ Mermaid version: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 | **Intelligence** | **Gemini 2.5 Pro** (Supervisor + the 8 A2A specialist sub-agents in production, `us-south1`) + **Gemini 2.5 Flash** (Customer Agent; Onboarding; Companion shelved, `southamerica-east1`) + **Flash-Lite** (classifier) via Vertex AI (`@google-cloud/vertexai`) |
 | **Orchestration — primary** | **Google ADK** for TypeScript (`@google/adk`) on Cloud Run — interactive chat |
 | **Orchestration — managed** | **Vertex AI Agent Engine** Python ADK (`google-adk`) — executes real commerce via MCP tools |
-| **Tool layer** | MCP server (StreamableHTTP, 51 tools, 14 packs, HMAC auth) — engine-agnostic |
+| **Tool layer** | MCP server (StreamableHTTP, 62 tools registered / 61 live, HMAC auth) — engine-agnostic |
 | **A2A** | `@a2a-js/sdk` v0.3.0 — JSON-RPC 2.0 over HTTPS, Ed25519 JWKS per-agent identity |
 | **Multi-agent topology** | Supervisor + 8 A2A sub-agents + Companion (shelved) + Customer Agent + Onboarding + velora_search_agent |
 | **Grounding** | Vertex AI Search Discovery Engine — per-tenant datastores (LIVE) |
