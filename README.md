@@ -33,7 +33,7 @@ A single Gemini call carrying all agent contexts runs 4-5s per turn — percepti
 - **Supervisor Agent** (Gemini 2.5 Pro via Vertex AI) — analytical "Operations Manager" voice on the owner-facing chat path. Orchestrates all 8 specialist sub-agents, validates business rules, decides notification severity (`now` / `daily` / `drop`). Routing all turns through Pro would 20× cost without 20× value.
 - **Companion Agent** (shelved) (Gemini 2.5 Flash via Vertex AI) — internal module handling employee-facing operations (sales recording, stock queries, escalation to Supervisor). Architecture component; not the primary user story.
 
-The Supervisor and its 8 sub-agents communicate over the **A2A protocol v0.3.0** with signed JSON-RPC 2.0 calls and Ed25519 agent identity. The Supervisor runs on **Cloud Run** as a TypeScript ADK wrapper (interactive path) AND on **Vertex AI Agent Engine** as a Python AdkApp (`projects/<project>/locations/us-central1/reasoningEngines/<id>`, live id at somosvelora.com/track3) — the Agent Engine path connects to Velora's live MCP server via `ADK MCPToolset + StreamableHTTPConnectionParams` (defined in `agent-engine/supervisor_agent.py`, `_build_mcp_toolset()`; `agent-engine/main.py` is the `AdkApp` entry point) and executes real commerce operations (catalog lookup, sale registration, payment links, invoices) through the same 51 production tools.
+The Supervisor and its 8 sub-agents communicate over the **A2A protocol v0.3.0** with signed JSON-RPC 2.0 calls and Ed25519 agent identity. The Supervisor runs on **Cloud Run** as a TypeScript ADK wrapper (interactive path) AND on **Vertex AI Agent Engine** as a Python AdkApp (`projects/<project>/locations/us-central1/reasoningEngines/<id>`, live id at somosvelora.com/track3) — the Agent Engine path connects to Velora's live MCP server via `ADK MCPToolset + StreamableHTTPConnectionParams` (defined in `agent-engine/supervisor_agent.py`, `_build_mcp_toolset()`; `agent-engine/main.py` is the `AdkApp` entry point) and executes real commerce operations (catalog lookup, sale registration, payment links, invoices) through the same production tool set (62 registered, 61 live).
 
 ## Try it with Gemini CLI
 
@@ -62,7 +62,7 @@ Alternatively, add the server without cloning:
 ```bash
 gemini mcp add velora \
   --transport http \
-  --url https://tools.somosvelora.com/api/mcp \
+  --url https://somosvelora.com/api/mcp \
   --header "X-API-Key: <request one at somosvelora.com>" \
   --header "X-Business-Id: cmpow3rq70009s601j07xgmf0"
 ```
@@ -127,7 +127,7 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
     ┌──────┼──────────────────────────────┐
     ▼      ▼                              ▼
 Supabase  Vertex AI Agent Engine     MCP Server
-Postgres  Python ADK AdkApp          tools.somosvelora.com/api/mcp
+Postgres  Python ADK AdkApp          somosvelora.com/api/mcp
 primary   MCPToolset →               62 tools · 61 live
           live MCP tools ──────────► engine-agnostic · HMAC auth
           (query_catalog ✓           [called by TS ADK + Python AE]
