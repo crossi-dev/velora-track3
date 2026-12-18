@@ -14,6 +14,8 @@
 | **Contest Period scope delineation** | [docs/CONTEST_PERIOD_WORK.md](./docs/CONTEST_PERIOD_WORK.md) |
 | **Mandatory tech audit (per-requirement evidence)** | [docs/SUBMISSION_DESCRIPTION.md § Track 3 Mandate Compliance](./docs/SUBMISSION_DESCRIPTION.md#track-3-mandate-compliance) |
 
+> `docs/` describe this repo's snapshot (51 tools at the time); production has since grown — see above.
+
 ![Velora landing — English](./docs/screenshots/01-landing-en.png)
 
 ## What it is
@@ -67,7 +69,7 @@ gemini mcp add velora \
   --header "X-Business-Id: cmpow3rq70009s601j07xgmf0"
 ```
 
-The `.gemini/settings.json` file at the repo root ships pre-configured with the live MCP endpoint and the demo `X-Business-Id`, but **not** a real key — that field is a placeholder (`REPLACE_WITH_YOUR_X_API_KEY`), since this is a sanitized public snapshot and a real key is never committed. Request one at [somosvelora.com](https://somosvelora.com) and drop it in. Once set, the key authenticates against `somosvelora.com/api/mcp` (production today: 62 registered / 61 live, private repo: 62 registered / 61 live; this snapshot's `src/lib/mcp/server.ts`: 49 tools, 48 live; `connect_tiendanube` is hidden until `TIENDANUBE_CLIENT_ID`/`TIENDANUBE_CLIENT_SECRET` env vars are configured — source: `src/lib/mcp/server.ts`). A demo key is HMAC-scoped to the public demo tenant only — it cannot read or act on any other business.
+The `.gemini/settings.json` file at the repo root ships pre-configured with the public demo endpoint `tools.somosvelora.com/api/mcp` (50 tools) and the demo `X-Business-Id`, but **not** a real key — that field is a placeholder (`REPLACE_WITH_YOUR_X_API_KEY`), since this is a sanitized public snapshot and a real key is never committed. Request one at [somosvelora.com](https://somosvelora.com) and drop it in. Once set, the key authenticates against `somosvelora.com/api/mcp` (production today: 62 registered / 61 live, private repo: 62 registered / 61 live; this snapshot's `src/lib/mcp/server.ts`: 49 tools, 48 live; `connect_tiendanube` is hidden until `TIENDANUBE_CLIENT_ID`/`TIENDANUBE_CLIENT_SECRET` env vars are configured — source: `src/lib/mcp/server.ts`). A demo key is HMAC-scoped to the public demo tenant only — it cannot read or act on any other business.
 
 ## Local Development
 
