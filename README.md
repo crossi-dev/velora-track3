@@ -20,7 +20,7 @@
 
 ## What it is
 
-Velora is a B2B AI-native operating system for Argentine SMBs and franchise networks. The owner types `vendí 2 cubiertas Firestone` into a chat — or a customer sends a WhatsApp message — and a multi-agent system fully orchestrated on Google Cloud registers the sale, charges the customer, emits the invoice, and dispatches the shipment in one continuous autonomous loop. A Supervisor agent (Gemini 2.5 Pro) orchestrates 8 A2A sub-agents and notifies the owner only when something matters.
+Velora is a B2B AI-native operating system for Argentine SMBs and franchise networks. The owner types `vendí 2 cubiertas Firestone` ("sold 2 Firestone tires") into a chat — or a customer sends a WhatsApp message — and a multi-agent system fully orchestrated on Google Cloud registers the sale, charges the customer, emits the invoice, and dispatches the shipment in one continuous autonomous loop. A Supervisor agent (Gemini 2.5 Pro) orchestrates 8 A2A sub-agents and notifies the owner only when something matters.
 
 | | |
 |---|---|
@@ -98,7 +98,7 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
 | 3 | Cloud Run runtime | `southamerica-east1`, scale-to-zero by default; a min-instance can be warmed for the judging window via Cloud Run update (operational scripts live in the full development repo) | LIVE |
 | 4 | Multi-agent design | Supervisor + 8 A2A sub-agents + Companion (shelved) + Customer Agent + Onboarding + velora_search_agent | LIVE |
 | 5 | Vertex Agent Engine | Reasoning Engine deployed via Python ADK SDK — calls live MCP tools (verified: `query_catalog` returns real data) | Deployed · verified (routing flag-gated) |
-| 6 | Grounding (Vertex AI Search) | Per-tenant Discovery Engine datastores — "bolso para la espalda" → Mochila; "para tomar mate" → Mate | LIVE |
+| 6 | Grounding (Vertex AI Search) | Per-tenant Discovery Engine datastores — "bolso para la espalda" ("bag for your back") → Mochila (backpack); "para tomar mate" ("for drinking mate") → Mate | LIVE |
 | 7 | RAG (pgvector) | Vertex `text-embedding-004` (768-dim) on Supabase Postgres for customer semantic recall — strict per-tenant isolation | Flag-gated (`USE_EMBEDDINGS`) |
 | 8 | B2B interoperability + MCP tool layer | Supervisor + 8 A2A sub-agents communicate over A2A v0.3.0 (Ed25519 signed JSON-RPC 2.0). The MCP server (this snapshot: 50 register calls in src/lib/mcp, header says 49 / 48 live; production today: 62 registered / 61 live, private repo: 62 / 61) is the engine-agnostic tool layer — any MCP-compatible engine (TypeScript ADK, Python ADK on Agent Engine, or future engines) calls the same tools via the same endpoint | LIVE |
 
@@ -123,7 +123,7 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
 │                                                                          │
 │  velora_search_agent ──► Vertex AI Search [LIVE]                        │
 │  per-tenant Discovery Engine datastores                                  │
-│  "bolso para la espalda" → Mochila ✓                                    │
+│  "bolso para la espalda" ("back bag") → Mochila (backpack) ✓            │
 └──────────────────────────────────────────────────────────────────────────┘
            │
     ┌──────┼──────────────────────────────┐
@@ -183,7 +183,7 @@ curl -X POST https://somosvelora.com/api/a2a/jsonrpc \
         "kind": "message",
         "messageId": "uuid",
         "role": "user",
-        "parts": [{ "kind": "text", "text": "¿qué hacés?" }]
+        "parts": [{ "kind": "text", "text": "¿qué hacés?" }]   // "what do you do?"
       }
     }
   }'
