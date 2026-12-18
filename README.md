@@ -183,11 +183,13 @@ curl -X POST https://somosvelora.com/api/a2a/jsonrpc \
         "kind": "message",
         "messageId": "uuid",
         "role": "user",
-        "parts": [{ "kind": "text", "text": "¿qué hacés?" }]   // "what do you do?"
+        "parts": [{ "kind": "text", "text": "¿qué hacés?" }]
       }
     }
   }'
 ```
+
+`"¿qué hacés?" = "what do you do?"`. The agent names in this README are Spanish: Logística (Logistics), Ventas (Sales), Caja (Cash register), Inventario (Inventory).
 
 Full A2A loopback demo script lives in the full development repository (`scripts/a2a-demo.mjs`).
 
