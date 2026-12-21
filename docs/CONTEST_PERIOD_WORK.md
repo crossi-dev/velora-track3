@@ -41,7 +41,7 @@ Entire backend runs on **Google Cloud Run** (`southamerica-east1`):
   - TypeScript ADK on Cloud Run (interactive chat, primary path).
   - Python ADK on Vertex AI Agent Engine — deployed as a `vertexai.agent_engines` Reasoning Engine. `agent-engine/main.py` is the `AdkApp` entry point; the MCP connection is defined in `agent-engine/supervisor_agent.py` (`_build_mcp_toolset()`). Connects to Velora's live MCP server via `ADK MCPToolset + StreamableHTTPConnectionParams`, loading a 5-tool commerce-demo subset (query_catalog, register_sale, create_tracked_payment_link, emit_invoice, connection_status) out of the full 51-tool surface (14 packs). Verified to call `query_catalog` via MCP and return real catalog data. This is the engine-agnostic tool layer in action.
 - **Vertex AI Search — LIVE**: Per-tenant Discovery Engine datastores indexed with the business catalog. Semantic queries verified: "bolso para la espalda" → Mochila, "para tomar mate" → Mate. Wrapped by the `velora_search_agent` with graceful fallback to keyword search.
-- **Removed Anthropic entirely** (Haiku was removed April 2026; do not reintroduce per project standards).
+- **Removed Anthropic entirely** (Haiku was removed April 2026; do not reintroduce per project standards). *Reversed after the Contest Period: since August 2026 the deployed Supervisor (private repo, not this snapshot) answers with Claude Haiku via the Anthropic API first, text-only, with Gemini via ADK as fallback; every other agent stays on Gemini.*
 
 ### A2A Interoperability
 - **Supervisor + 8 active A2A sub-agents (+ the async Customer Agent)** communicate over the **A2A (Agent-to-Agent) bus**:
