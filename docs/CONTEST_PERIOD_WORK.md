@@ -589,7 +589,7 @@ The MCP server is the engine-agnostic tool layer consumed by both the TypeScript
 ### Rate Limiting (Distributed Token Bucket)
 - Postgres backend (feature-flagged `RATE_LIMIT_USE_DB`).
 - Per-endpoint budgets (expensive operations capped tighter).
-- Production scale: 100+ businesses per Cloud Run replica.
+- Sized for 100+ businesses per Cloud Run replica (capacity target, not actual usage).
 
 ### Push Notifications (Dual-Channel)
 - Native FCM for Capacitor Android.

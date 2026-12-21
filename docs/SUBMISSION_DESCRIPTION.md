@@ -1,5 +1,7 @@
 # Velora — A2A Interoperability Layer for Multi-Agent Enterprise Coordination (LATAM)
 
+> Historical contest submission (June 2026). Velora is a portfolio project: no customers, no pricing plans; figures are projections, not measurements.
+
 ## Track 3: Refactor for Google Cloud Marketplace & Gemini Enterprise
 
 ---
@@ -26,28 +28,30 @@ No existing tool addresses this as an interoperability problem. Legacy enterpris
 
 ### Business Case
 
+> Projection only: the market, pricing, ROI and unit-economics figures in this Business Case section are a contest-era plan. Velora has no customers and no pilot, and never offered the pricing tiers below; no business or financial figure here was measured.
+
 #### Market Size (TAM → SAM → SOM)
 
 | Tier | Value | Basis |
 |------|-------|-------|
 | **TAM** | $694B | LATAM B2B e-commerce market (Straits Research 2024, 23.9% CAGR) |
 | **SAM** | ~$240M–490M ARR addressable | ~515,000 Argentine SMB retail + wholesale × $39–79/mo (from ~525,538 total companies, 98% SMEs — UCEMA Sep 2025) |
-| **SOM Y1** | ~$47,400 ARR | Mendoza pilot: 50 PyMEs/franchises × $79 avg/mo (Negocio plan) |
+| **SOM Y1** | ~$47,400 ARR | Hypothetical Mendoza pilot: 50 PyMEs/franchises × $79 avg/mo (proposed Negocio tier) |
 
-**ROI for the buyer** — a PyME or franchise with a dedicated customer-service/sales function:
+**Projected ROI for the buyer (model, not measured)** — a PyME or franchise with a dedicated customer-service/sales function:
 
-Today that function is salaried headcount: order-taking on WhatsApp and phone, payment chasing, manual sales entry, invoicing. An Argentine retail/admin employee at the CCT (Convenio Colectivo de Trabajo) full-time rate costs roughly **ARS 1,100,000–1,400,000/month gross** (≈ **USD 900–1,100/month** at the June 2026 official exchange rate of ~ARS 1,250/USD — [Ministerio de Trabajo CCT rates, 2025](https://www.argentina.gob.ar/trabajo/relacioneslaborales/convenios)). Velora's Customer Agent absorbs the majority of that function — customer qualification, WhatsApp order-taking, payment link dispatch, invoice emission — at a fraction of the headcount cost.
+Today that function is salaried headcount: order-taking on WhatsApp and phone, payment chasing, manual sales entry, invoicing. An Argentine retail/admin employee at the CCT (Convenio Colectivo de Trabajo) full-time rate costs roughly **ARS 1,100,000–1,400,000/month gross** (≈ **USD 900–1,100/month** at the June 2026 official exchange rate of ~ARS 1,250/USD — [Ministerio de Trabajo CCT rates, 2025](https://www.argentina.gob.ar/trabajo/relacioneslaborales/convenios)). Velora's Customer Agent is designed to absorb the majority of that function — customer qualification, WhatsApp order-taking, payment link dispatch, invoice emission — at a fraction of the headcount cost.
 
 | Item | Before (manual) | With Velora |
 |------|----------------|-------------|
 | Dedicated customer-service / sales staff | 1 FTE at USD 900–1,100/mo | Oversight only (fraction of 1 FTE) |
 | Manual WhatsApp order-taking, payment chasing | 15–25 h/week (model estimate) | <2 h/week |
-| SaaS cost | — | USD 79–149/mo (Negocio or Multi-sucursal plan) |
-| Net monthly saving per location | — | **USD 700–900** |
-| Payback period | — | **<3 days** |
-| Franchise math (5 locations) | 5 FTE × USD 1,000 = USD 5,000/mo | USD 149/mo — **97% cost reduction on this function** |
+| Proposed subscription (never offered) | — | USD 79–149/mo (proposed Negocio or Multi-sucursal tier) |
+| Projected net monthly saving per location | — | **USD 700–900** (projection) |
+| Projected payback period | — | **<3 days** (projection) |
+| Projected franchise math (5 locations) | 5 FTE × USD 1,000 = USD 5,000/mo | USD 149/mo — **97% projected cost reduction on this function** |
 
-*Wage estimate: Argentine CCT full-time retail/admin rate, Ministerio de Trabajo 2025. Hours/week: model estimate from operator interviews. Exchange rate: ARS 1,250/USD (June 2026 official BNA).*
+*Wage estimate: Argentine CCT full-time retail/admin rate, Ministerio de Trabajo 2025. Hours/week: model estimate, not measured. Exchange rate: ARS 1,250/USD (June 2026 official BNA).*
 
 **Why Google Marketplace** (stats verified against [Google Cloud Blog, Jun 2025](https://cloud.google.com/blog/products/ai-machine-learning/partner-built-agents-available-in-gemini-enterprise)):
 - Marketplace vendors close deals **112% larger** than off-marketplace (Futurum whitepaper cited therein)
@@ -60,7 +64,7 @@ Latin America's retail e-commerce market reached **$191.25 billion in 2025** —
 
 The growth is real. The coordination infrastructure to support it is not. The SMB and distributor segment — the backbone of LATAM retail — still runs on phone calls, WhatsApp threads, and spreadsheets bridging incompatible systems. Every order taken by a sales rep involves a manual chain: check stock, confirm price, collect payment, generate an electronic invoice against ARCA, hand off to a logistics carrier, follow up on delivery. Each step is a potential failure point, and each failure costs staff time or customer trust.
 
-The concrete, validated pain is **employee turnover and training cost**. Based on Velora's experience in the LATAM frontline retail segment, turnover rates are persistently high — and replacing an employee can cost between one-half and two times their annual salary ([Gallup](https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx)). Velora eliminates the training burden for routine operations — recording a sale, checking stock, issuing a payment link, quoting a shipment — because the Companion agent (shelved, architecture complete) guides the employee through every step in plain language, with no system knowledge required.
+The targeted pain is **employee turnover and training cost**. In the LATAM frontline retail segment, turnover rates are persistently high — and replacing an employee can cost between one-half and two times their annual salary ([Gallup](https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx)). Velora is designed to eliminate the training burden for routine operations — recording a sale, checking stock, issuing a payment link, quoting a shipment — because the Companion agent (shelved, architecture complete) guides the employee through every step in plain language, with no system knowledge required.
 
 #### The End-to-End Agentic Commerce Loop
 
@@ -68,9 +72,9 @@ What differentiates Velora is not any single capability but the **demonstrable e
 
 The full loop, triggered by a customer WhatsApp message — no human in the loop:
 
-1. **Customer Agent (Gemini 2.5 Flash)** attends the customer on WhatsApp, resolves the order against the live catalog (the business's real inventory is grounded into the agent's context), collects a delivery address, and routes to the Logística Agent over A2A. (Vertex AI Search semantic grounding — "bolso para la espalda" → Mochila — is live on the owner-facing Supervisor path.)
+1. **Customer Agent (Gemini 2.5 Flash)** attends the customer on WhatsApp, resolves the order against the live catalog (the tenant's catalog is grounded into the agent's context), collects a delivery address, and routes to the Logística Agent over A2A. (Vertex AI Search semantic grounding — "bolso para la espalda" → Mochila — is live on the owner-facing Supervisor path.)
 2. **Logística Agent (wraps Andreani)** quotes shipping options and returns cost + ETA (demo uses Andreani in mock mode, pending per-client carrier credentials).
-3. **Payments Agent (wraps MercadoPago)** generates a MercadoPago Checkout Pro payment link and sends it directly to the customer on WhatsApp — the link is real and chargeable (live MercadoPago OAuth + Preference API). The in-store dynamic QR variant is built but flag-gated off in the demo (`MP_REAL_QR_ENABLED`).
+3. **Payments Agent (wraps MercadoPago)** generates a MercadoPago Checkout Pro payment link and sends it directly to the customer on WhatsApp — it uses the real MercadoPago Checkout Pro API (OAuth + Preference API). The in-store dynamic QR variant is built but flag-gated off in the demo (`MP_REAL_QR_ENABLED`).
 4. On payment confirmation (MercadoPago webhook), **Fiscal Agent (wraps ARCA)** emits the electronic invoice via ARCA's WSAA/WSFE SOAP protocol — no human touch required (demo runs ARCA sandbox path; real AFIP emission is flag-gated via `ARCA_REAL_MODE`).
 5. **Logística Agent** creates the dispatch order and returns a tracking number to the customer (mock mode in demo).
 6. **Supervisor (Gemini 2.5 Pro)** orchestrates the entire chain and push-notifies the owner (FCM + Web Push) at each milestone — payment confirmed, invoice issued, shipment dispatched.
@@ -79,17 +83,17 @@ This is not a chatbot layered on top of existing tools. It is **agent-to-agent o
 
 #### Who Pays and Why
 
-The paying customer is the **merchant or distributor** — a business that today employs people specifically to bridge the coordination gaps Velora automates. The value proposition is direct: replace per-step manual labor (and the turnover cost of the people doing it) with an agent layer that scales linearly with transaction volume, not headcount. At the enterprise / distribuidora tier, the same A2A architecture extends to coordinating with downstream points of sale, upstream suppliers, and logistics networks — compounding the value with each counterparty added.
+The intended paying customer is the **merchant or distributor** — a business that today employs people specifically to bridge the coordination gaps Velora automates. The value proposition is direct: replace per-step manual labor (and the turnover cost of the people doing it) with an agent layer that scales linearly with transaction volume, not headcount. At the enterprise / distribuidora tier, the same A2A architecture extends to coordinating with downstream points of sale, upstream suppliers, and logistics networks — compounding the value with each counterparty added.
 
 #### Google Cloud Marketplace Distribution
 
 Velora is architected for the Track 3 mandate: packaged as a Google Cloud Marketplace listing, deployed into the customer's own GCP project (Cloud Run + Vertex AI), connected to their counterparty systems via A2A agent-card discovery. No custom integration work per customer — the A2A protocol handles discovery and authentication.
 
-The pricing model is **per-tenant subscription**, surfaced through Google Cloud Marketplace's private offer mechanism for the enterprise tier. Google's ISV revenue share is 98% on new deals and 98.5% on renewals ([Google Cloud Marketplace Vendor Net Revenue Schedule, effective April 21, 2025](https://docs.cloud.google.com/marketplace/docs/partners/revenue-share-scenarios)), making the Marketplace a commercially viable channel, not just a distribution checkbox. Customers purchasing through the Marketplace can apply spend toward their existing Google Cloud Committed Use commitments — a meaningful procurement incentive for enterprise buyers.
+The proposed pricing model is **per-tenant subscription**, surfaced through Google Cloud Marketplace's private offer mechanism for the enterprise tier. Google's ISV revenue share is 98% on new deals and 98.5% on renewals ([Google Cloud Marketplace Vendor Net Revenue Schedule, effective April 21, 2025](https://docs.cloud.google.com/marketplace/docs/partners/revenue-share-scenarios)), making the Marketplace a commercially viable channel, not just a distribution checkbox. Customers purchasing through the Marketplace can apply spend toward their existing Google Cloud Committed Use commitments — a meaningful procurement incentive for enterprise buyers.
 
-#### Pricing and Unit Economics (direct SMB tier)
+#### Proposed Pricing and Unit Economics (direct SMB tier, never offered)
 
-Tiers are anchored to verified Argentine SMB SaaS comparables (all pricing pages fetched live, June 2026):
+Proposed tiers were anchored to verified Argentine SMB SaaS comparables (all pricing pages fetched live, June 2026):
 
 | Tier | USD/mo | Includes | Anchor |
 |---|---|---|---|
@@ -97,9 +101,9 @@ Tiers are anchored to verified Argentine SMB SaaS comparables (all pricing pages
 | **Negocio** | $79 | 10 employees, 2,000 conversations/mo, everything in Kiosco + the autonomous WhatsApp sales agent, shipping quotes and labels, sales analytics | Below the Fudo Pro + AI add-on combo (~$83) and well below [Cliengo](https://www.cliengo.com/pricing) Premium ($119, chatbot only) |
 | **Multi-sucursal** | $149 | Up to 5 locations, unlimited employees, 5,000 conversations/mo, multi-location dashboards, supplier management, priority support | [Botmaker](https://botmaker.com/es/precios) Standard charges $149 for a chatbot platform alone — Velora is the full commerce stack at the same price |
 
-Modeled unit economics (pre-revenue estimates from public [Gemini](https://ai.google.dev/gemini-api/docs/pricing), [Cloud Run](https://cloud.google.com/run/pricing) and [Supabase](https://supabase.com/pricing) pricing): COGS per tenant lands at $14–26/month — dominated by Gemini 2.5 Pro Supervisor tokens — yielding ~65% gross margin on the entry tier and ~80–83% on the upper tiers. Deliberately **no take-rate on payments**: Argentine sellers already pay MercadoPago 4–6% per payment link; stacking a second take-rate on top would make Velora uncompetitive versus using MP directly.
+Modeled unit economics (estimates only, never realized, from public [Gemini](https://ai.google.dev/gemini-api/docs/pricing), [Cloud Run](https://cloud.google.com/run/pricing) and [Supabase](https://supabase.com/pricing) pricing): COGS per tenant lands at $14–26/month — dominated by Gemini 2.5 Pro Supervisor tokens — yielding ~65% gross margin on the entry tier and ~80–83% on the upper tiers. Deliberately **no take-rate on payments**: Argentine sellers already pay MercadoPago 4–6% per payment link; stacking a second take-rate on top would make Velora uncompetitive versus using MP directly.
 
-**Traction, stated plainly**: Velora is pre-revenue — zero paying customers today. What exists is a live production deployment processing real sandbox transactions end-to-end (URLs above, verifiable by judges), 3,180+ commits in the contest window, and a complete operational stack (16 scheduled jobs, 11 runbooks, monitoring with alert policies). The next commercial milestone is a 10-kiosco pilot cohort in Mendoza.
+**Traction, stated plainly**: none. Velora is a portfolio project with no customers and no revenue. What existed at submission time was a live deployment processing sandbox transactions end-to-end (URLs above, verifiable by judges), 3,180+ commits in the contest window, and a complete operational stack (16 scheduled jobs, 11 runbooks, monitoring with alert policies).
 
 #### Google Always in the Equation
 
@@ -107,7 +111,7 @@ Whichever door the customer enters through — the Velora App, ChatGPT, Claude, 
 
 #### Competitive Landscape
 
-An Argentine SMB today stitches together a POS ([Fudo](https://fu.do/es-ar/precios/), Bistrosoft), an invoicing tool (Xubio, Contabilium), a chatbot platform (Botmaker, Cliengo) and manual WhatsApp selling. Horizontal automation tools (Zapier, Make, n8n) connect APIs, but a human still composes every workflow and none of them speak an agent protocol. Velora replaces that stack with one agent layer — and is, to our knowledge, the first product in the region to expose its commerce capabilities as discoverable A2A agents and MCP tools rather than a closed UI.
+An Argentine SMB today stitches together a POS ([Fudo](https://fu.do/es-ar/precios/), Bistrosoft), an invoicing tool (Xubio, Contabilium), a chatbot platform (Botmaker, Cliengo) and manual WhatsApp selling. Horizontal automation tools (Zapier, Make, n8n) connect APIs, but a human still composes every workflow and none of them speak an agent protocol. Velora is designed to replace that stack with one agent layer — and is, to our knowledge, the first product in the region to expose its commerce capabilities as discoverable A2A agents and MCP tools rather than a closed UI.
 
 #### Why Now and Why This Moat
 
@@ -123,9 +127,9 @@ The system operates on two faces. The **owner track** (Supervisor, Gemini 2.5 Pr
 
 Behind the Supervisor sits a federation of A2A agents — and the decisive move is that **each specialist agent is a standards-compliant A2A translation of an external system.** The Fiscal Agent wraps ARCA's legacy SOAP interface (WSAA + WSFE) and exposes it as a clean A2A agent. The Payments Agent wraps the MercadoPago API. The Andreani Agent wraps the logistics carrier API. The Supervisor orchestrates them over signed JSON-RPC 2.0, and discovers and calls external counterparty agents via `/.well-known/agent-card.json` lookup. Whatever protocol a counterparty speaks — modern REST, decades-old SOAP, or A2A itself — Velora makes it one orchestratable agent network.
 
-A tiered NLU pipeline ensures <200ms responses on the most common intents. On the **employee path**, a three-tier pipeline applies: Deterministic Fast Path (regex + catalog lookup, no LLM) → Gemini Flash slow path → Supervisor escalation (code-present; Companion flow shelved — not active in production). On the **owner path**, a two-tier pipeline applies: Deterministic Fast Path → Gemini Pro (the Flash middle-tier was removed 2026-05-30). The Fast Path covers >20% of traffic without any LLM call — sale recording, stock queries, price lookups, customer management.
+A tiered NLU pipeline ensures <200ms responses on the most common intents. On the **employee path**, a three-tier pipeline applies: Deterministic Fast Path (regex + catalog lookup, no LLM) → Gemini Flash slow path → Supervisor escalation (code-present; Companion flow shelved — not active in production). On the **owner path**, a two-tier pipeline applies: Deterministic Fast Path → Gemini Pro (the Flash middle-tier was removed 2026-05-30). The Fast Path is estimated to cover >20% of intents without any LLM call — sale recording, stock queries, price lookups, customer management.
 
-Payment collection shows the pattern end-to-end: the owner triggers a MercadoPago charge from the chat, the customer pays via a real Checkout Pro payment link, and within seconds the owner receives a push notification confirming the payment, the invoice is recorded, and a WhatsApp receipt is sent to the customer — all without leaving Velora, and every step a coordinated call between the Supervisor and the Payments and Fiscal agents. (The in-store dynamic QR variant is implemented but flag-gated off in the current deployment; the live chargeable path is the payment link.)
+Payment collection shows the pattern end-to-end: the owner triggers a MercadoPago charge from the chat, the customer pays via a Checkout Pro payment link (real MercadoPago Checkout Pro API), and within seconds the owner receives a push notification confirming the payment, the invoice is recorded, and a WhatsApp receipt is sent to the customer — all without leaving Velora, and every step a coordinated call between the Supervisor and the Payments and Fiscal agents. (The in-store dynamic QR variant is implemented but flag-gated off in the current deployment; the path wired to the real MercadoPago API is the payment link.)
 
 ---
 
@@ -216,7 +220,7 @@ Each follows the same A2A pattern: agent-card discovery, Ed25519 JWKS identity, 
 
 #### velora_search_agent (Grounding)
 
-- **Role**: Wraps Vertex AI Search Discovery Engine per-tenant datastores. Live in production. Resolves natural-language and regional-synonym product queries before LLM calls — "bolso para la espalda" → Mochila, "para tomar mate" → Mate. Called by the NLU pipeline on catalog intents to ground the Supervisor's responses in real inventory.
+- **Role**: Wraps Vertex AI Search Discovery Engine per-tenant datastores. Live in production. Resolves natural-language and regional-synonym product queries before LLM calls — "bolso para la espalda" → Mochila, "para tomar mate" → Mate. Called by the NLU pipeline on catalog intents to ground the Supervisor's responses in the tenant's catalog.
 
 ---
 
@@ -294,7 +298,7 @@ Velora implements A2A v0.3.0 across 12 agent-card endpoints — 10 active (Super
 
 ### Findings & Learnings
 
-Building a multi-agent interoperability layer in production for LATAM companies surfaced several non-obvious constraints. The most significant is latency tolerance: a frontline employee at a busy counter has roughly 3 seconds of patience before abandoning a chat interaction. This forced a hard architectural decision — the Deterministic Fast Path (regex + catalog lookup, no LLM) must handle the most frequent intents. The tiered NLU pipeline emerged from this constraint, not from a theoretical design: three tiers for the employee path (Deterministic → Flash → Pro escalation) (code-present; Companion flow shelved — not active in production); two tiers for the owner path (Deterministic → Pro, after removing the Flash middle tier in 2026-05-30). Every LLM call is a gamble on latency; the Fast Path covers >20% of traffic and reduces p50 latency from ~2s to <200ms on those intents.
+Building a multi-agent interoperability layer for LATAM businesses surfaced several non-obvious constraints. The most significant is latency tolerance: we assumed a frontline employee at a busy counter has roughly 3 seconds of patience before abandoning a chat interaction. This forced a hard architectural decision — the Deterministic Fast Path (regex + catalog lookup, no LLM) must handle the most frequent intents. The tiered NLU pipeline emerged from this constraint: three tiers for the employee path (Deterministic → Flash → Pro escalation) (code-present; Companion flow shelved — not active in production); two tiers for the owner path (Deterministic → Pro, after removing the Flash middle tier in 2026-05-30). Every LLM call is a gamble on latency; the Fast Path is estimated to cover >20% of intents and reduces p50 latency from ~2s to <200ms on those intents.
 
 The A2A protocol is powerful but adds operational surface area. Cryptographic identity (Ed25519 JWKS) per agent is correct for production but requires careful key rotation, HMAC-bound per-tenant derivation, and dead-letter handling for message replay attacks. We learned that in-process function calls (the initial implementation) mask transport failures that only surface under load — replacing them with real HTTP A2A round-trips revealed several missing error paths and forced better timeout handling throughout the payment flow.
 
@@ -338,9 +342,9 @@ Velora implements every mandatory Track 3 technology in verified, running produc
 
 #### Business Case (30%)
 
-The market opportunity is real and sized: LATAM B2B e-commerce at $694B (2024, 23.9% CAGR), Argentina e-commerce billing +181% in 2024. The pain is validated: employee turnover in frontline LATAM retail is a documented operational cost — Velora eliminates the training burden for routine operations. The monetization model is concrete: per-tenant subscription via Google Cloud Marketplace private offers (98% ISV revenue share on new deals). The A2A interoperability is the strategic moat: any counterparty that speaks A2A can plug into the network without custom integration.
+The market opportunity is real and sized: LATAM B2B e-commerce at $694B (2024, 23.9% CAGR), Argentina e-commerce billing +181% in 2024. The targeted pain: employee turnover in frontline LATAM retail is a documented operational cost — Velora is designed to eliminate the training burden for routine operations. The proposed monetization model: per-tenant subscription via Google Cloud Marketplace private offers (98% ISV revenue share on new deals). The A2A interoperability is the strategic moat: any counterparty that speaks A2A can plug into the network without custom integration.
 
-The end-to-end agentic commerce loop (WhatsApp → catalog resolution → payment link → invoice → shipment tracking → owner notification) is not a slideware scenario — it is the deployed production path, exercised end-to-end against sandbox rails and verifiable live by judges. Velora is pre-revenue (see Pricing and Unit Economics above); the honest current state is a production-grade platform awaiting its first pilot cohort.
+The end-to-end agentic commerce loop (WhatsApp → catalog resolution → payment link → invoice → shipment tracking → owner notification) is not a slideware scenario — it is the deployed production path, exercised end-to-end against sandbox rails and verifiable live by judges. Velora is a portfolio project with no customers and no revenue (see Proposed Pricing and Unit Economics above).
 
 #### Innovation (20%)
 
@@ -350,7 +354,7 @@ Three non-obvious decisions differentiate the architecture:
 
 2. **A2A at the translator-agent boundary**: Each external system (MercadoPago, ARCA, Andreani) is wrapped as a standards-compliant A2A agent, not a hardcoded API integration. Any company that exposes an A2A agent card can be discovered and called by the Supervisor without pre-registration — enabling true B2B agent-to-agent coordination.
 
-3. **Deterministic Fast Path before LLM**: The tiered NLU pipeline handles >20% of traffic (sale recording, stock queries, price lookups) without any LLM call — reducing p50 latency from ~2s to <200ms on those intents. This emerged from a production constraint (operator patience at 3 seconds) and solved it architecturally, not by making the LLM faster.
+3. **Deterministic Fast Path before LLM**: The tiered NLU pipeline is estimated to handle >20% of intents (sale recording, stock queries, price lookups) without any LLM call — reducing p50 latency from ~2s to <200ms on those intents. This emerged from a design constraint (assumed operator patience of 3 seconds) and solved it architecturally, not by making the LLM faster.
 
 #### Demo & Presentation (20%)
 
@@ -369,9 +373,9 @@ See [docs/DEMO_VIDEO_SCRIPT.md](./DEMO_VIDEO_SCRIPT.md) for the full storyboard.
 
 **URL**: [somosvelora.com](https://somosvelora.com)
 
-The landing page is publicly accessible. For full owner demo access (live QR payment flow, multi-agent orchestration, Customer Agent WhatsApp loop), contact: **soporte@somosvelora.com**
+The landing page is publicly accessible. For full owner demo access (payment-link flow, multi-agent orchestration, Customer Agent WhatsApp loop), contact: **soporte@somosvelora.com**
 
-Payment links are real MercadoPago Checkout Pro (live OAuth — real money). The fiscal agent operates against the ARCA sandbox path and the demo tenant uses demo carrier rates (no real invoices or shipments issued during judging).
+Payment links use the real MercadoPago Checkout Pro API; no customer payments were ever processed. The fiscal agent operates against the ARCA sandbox path and the demo tenant uses demo carrier rates (no real invoices or shipments issued during judging).
 
 ---
 
