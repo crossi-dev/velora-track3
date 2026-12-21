@@ -14,13 +14,13 @@
 | **Contest Period scope delineation** | [docs/CONTEST_PERIOD_WORK.md](./docs/CONTEST_PERIOD_WORK.md) |
 | **Mandatory tech audit (per-requirement evidence)** | [docs/SUBMISSION_DESCRIPTION.md § Track 3 Mandate Compliance](./docs/SUBMISSION_DESCRIPTION.md#track-3-mandate-compliance) |
 
-> `docs/` describe this repo's snapshot (51 tools at the time); the deployed server has since grown — see above.
+> `docs/` describe this repo's snapshot (51 tools and all-Gemini inference at the time); the deployed server has since grown — see above.
 
 ![Velora landing — English](./docs/screenshots/01-landing-en.png)
 
 ## What it is
 
-Velora is a portfolio project with no customers yet: a B2B AI-native operating system designed for Argentine SMBs and franchise networks. The owner types `vendí 2 cubiertas Firestone` ("sold 2 Firestone tires") into a chat — or a customer sends a WhatsApp message — and a multi-agent system fully orchestrated on Google Cloud registers the sale, charges the customer, emits the invoice, and dispatches the shipment in one continuous autonomous loop. A Supervisor agent (Gemini 2.5 Pro) orchestrates 8 A2A sub-agents and notifies the owner only when something matters.
+Velora is a portfolio project with no customers yet: a B2B AI-native operating system designed for Argentine SMBs and franchise networks. The owner types `vendí 2 cubiertas Firestone` ("sold 2 Firestone tires") into a chat — or a customer sends a WhatsApp message — and a multi-agent system fully orchestrated on Google Cloud registers the sale, charges the customer, emits the invoice, and dispatches the shipment in one continuous autonomous loop. A Supervisor agent (Claude Haiku first; Gemini 2.5 Pro via ADK as fallback, the only path that can delegate) orchestrates 8 A2A sub-agents and notifies the owner only when something matters.
 
 | | |
 |---|---|
@@ -32,7 +32,7 @@ Velora is a portfolio project with no customers yet: a B2B AI-native operating s
 A single Gemini call carrying all agent contexts runs 4-5s per turn — perceptible lag that stalls the customer interaction. The contract-based separation lets:
 
 - **Customer Agent** (Gemini 2.5 Flash via Vertex AI) — sub-2s p99 on the customer-facing WhatsApp path. Sells, quotes shipping, collects payment, confirms asynchronously. The only latency the end customer feels.
-- **Supervisor Agent** (Gemini 2.5 Pro via Vertex AI) — analytical "Operations Manager" voice on the owner-facing chat path. Orchestrates all 8 specialist sub-agents, validates business rules, decides notification severity (`now` / `daily` / `drop`). Routing all turns through Pro would 20× cost without 20× value.
+- **Supervisor Agent** (Claude Haiku via the Anthropic API first; Gemini 2.5 Pro via Vertex AI as fallback) — analytical "Operations Manager" voice on the owner-facing chat path, validates business rules. Claude answers first as plain text with no tools; if it fails or hits its daily call cap, Gemini via ADK answers, and only that path orchestrates the 8 specialist sub-agents and decides notification severity (`now` / `daily` / `drop`). Routing all turns through Pro would 20× cost without 20× value.
 - **Companion Agent** (shelved) (Gemini 2.5 Flash via Vertex AI) — internal module handling employee-facing operations (sales recording, stock queries, escalation to Supervisor). Architecture component; not the primary user story.
 
 The Supervisor and its 8 sub-agents communicate over the **A2A protocol v0.3.0** with signed JSON-RPC 2.0 calls and Ed25519 agent identity. The Supervisor runs on **Cloud Run** as a TypeScript ADK wrapper (interactive path) AND on **Vertex AI Agent Engine** as a Python AdkApp (`projects/<project>/locations/us-central1/reasoningEngines/<id>`, live id at somosvelora.com/track3) — the Agent Engine path connects to Velora's live MCP server via `ADK MCPToolset + StreamableHTTPConnectionParams` (defined in `agent-engine/supervisor_agent.py`, `_build_mcp_toolset()`; `agent-engine/main.py` is the `AdkApp` entry point) and executes commerce operations (catalog lookup, sale registration, payment links, invoices) through the same tool set (this snapshot: 50 register calls in src/lib/mcp, header says 49 / 48 live; deployed server today: 62 registered / 61 live, private repo).
@@ -93,7 +93,7 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
 
 | # | Mandate | Implementation | Status |
 |---|---------|----------------|--------|
-| 1 | Vertex AI Gemini exclusive | Flash + Pro via `@google-cloud/vertexai`. No OpenAI/Anthropic in the request path. Velora's own inference is 100% Gemini; the MCP tool layer is engine-agnostic by design — external MCP clients (Claude Code, ChatGPT) can call Velora's tools, which never routes Velora's inference through those vendors. | LIVE |
+| 1 | Vertex AI Gemini exclusive | Gemini (Flash + Pro via `@google-cloud/vertexai`) for the Customer Agent, the 8 A2A sub-agents, Onboarding and the classifier. At submission (June 2026) inference was 100% Gemini, and this snapshot's code still is; since August 2026 the deployed Supervisor (private repo) answers with Claude Haiku (Anthropic API) first, text-only, with Gemini via ADK as fallback. The MCP tool layer is engine-agnostic by design — external MCP clients (Claude Code, ChatGPT) can call Velora's tools without any of Velora's own inference running through them. | Met at submission (June 2026) |
 | 2 | ADK orchestration | TypeScript ADK on Cloud Run (interactive) + Python ADK on Agent Engine (executes commerce via MCP) | LIVE |
 | 3 | Cloud Run runtime | `southamerica-east1`, scale-to-zero by default; a min-instance can be warmed for the judging window via Cloud Run update (operational scripts live in the full development repo) | LIVE |
 | 4 | Multi-agent design | Supervisor + 8 A2A sub-agents + Companion (shelved) + Customer Agent + Onboarding + velora_search_agent | LIVE |
@@ -113,7 +113,8 @@ The app runs on `http://localhost:3000` by default (`next dev --hostname 0.0.0.0
 │                     CLOUD RUN — southamerica-east1                       │
 │                                                                          │
 │  /api/business-assistant                                                 │
-│    ├─ Supervisor Agent (Gemini 2.5 Pro · ADK TS)                        │
+│    ├─ Supervisor Agent (Claude Haiku first · text only, no tools)       │
+│    │    fallback: Gemini 2.5 Pro · ADK TS — can delegate:               │
 │    │    └─ 8 A2A FunctionTools → Payments · Fiscal · Logística          │
 │    │                             Ventas · Caja · Inventario             │
 │    │                             Communications · Customer Agent        │
@@ -142,7 +143,7 @@ Mermaid version: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 | Layer | Technology |
 |-------|-----------|
-| **Intelligence** | **Gemini 2.5 Pro** (Supervisor + the 8 A2A specialist sub-agents on the deployed server, `us-south1`) + **Gemini 2.5 Flash** (Customer Agent; Onboarding; Companion shelved, `southamerica-east1`) + **Flash-Lite** (classifier) via Vertex AI (`@google-cloud/vertexai`) |
+| **Intelligence** | **Claude Haiku** via the Anthropic API (the deployed Supervisor's first answer — plain text, no tools; falls back to Gemini on error or past a daily call cap) + **Gemini 2.5 Pro** (the Supervisor's ADK fallback + the 8 A2A specialist sub-agents on the deployed server, `us-south1`) + **Gemini 2.5 Flash** (Customer Agent; Onboarding; Companion shelved, `southamerica-east1`) + **Flash-Lite** (classifier) via Vertex AI (`@google-cloud/vertexai`) |
 | **Orchestration — primary** | **Google ADK** for TypeScript (`@google/adk`) on Cloud Run — interactive chat |
 | **Orchestration — managed** | **Vertex AI Agent Engine** Python ADK (`google-adk`) — executes commerce operations via MCP tools |
 | **Tool layer** | MCP server (StreamableHTTP, HMAC auth; this snapshot: 50 register calls in src/lib/mcp, header says 49 / 48 live; deployed server today: 62 registered / 61 live, private repo: 62 / 61) — engine-agnostic |
