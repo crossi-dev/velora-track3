@@ -22,7 +22,7 @@ export const defaultCopyEn: LandingCopy = {
       "Run your business with AI. Sales, stock, payments — all from the chat. Your AI agent team works while you direct.",
     taglineStrong: "From your Claude, ChatGPT or Gemini — or the Velora App.",
     ctaLabel: "Start free with Google",
-    ctaMicroTrust: "Free in beta · no card",
+    ctaMicroTrust: "Showcase project — no real customers yet",
     imageAlt: "Velora in use: the owner asks about a product and sees the catalog in the chat",
     visualPlaceholderCaption: 'Real capture of the “let’s see my business” widget — coming soon',
   },
@@ -172,7 +172,7 @@ export const defaultCopyEn: LandingCopy = {
       },
       {
         q: "How much does it cost?",
-        a: "Still being decided. The private beta is free for as long as it lasts. Write to us to coordinate early access.",
+        a: "Velora is a showcase project with no pricing plans and no real customers yet. Write to us if you want to talk about it.",
       },
       {
         q: "How do I connect my providers?",
@@ -183,7 +183,7 @@ export const defaultCopyEn: LandingCopy = {
   closing: {
     headline: "Run your business with AI, from anywhere.",
     ctaLabel: "Start free with Google",
-    microTrust: "Free in beta · no card",
+    microTrust: "Showcase project — no real customers yet",
   },
   footer: {
     copyright: "© 2026 Velora",
