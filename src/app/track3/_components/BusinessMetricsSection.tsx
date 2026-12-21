@@ -125,66 +125,44 @@ export function BusinessMetricsSection() {
     <section style={s.section}>
       <h2 style={s.h2}>Business metrics</h2>
       <p style={s.sub}>
-        The market problem is real, the cost to ignore it is measurable, and the
-        payback is fast enough that no CFO needs a spreadsheet.
+        Illustrative projection — not pricing, no customers yet. Velora is a showcase
+        project; the figures below describe the market problem, not results.
       </p>
 
       {/* ROI card */}
       <div style={s.card}>
-        <p style={s.cardTitle}>Cost of manual customer-service — before Velora</p>
+        <p style={s.cardTitle}>Illustrative: cost of manual customer-service</p>
         <p style={s.p}>
           An Argentine PyME or franchise with a dedicated customer-service/sales function
           today employs headcount for WhatsApp order-taking, payment chasing, manual sales
           entry, and invoicing. At the Argentine CCT (Convenio Colectivo de Trabajo) full-time
           retail/admin rate, that function costs <strong>USD 900–1,100/month per employee</strong>{" "}
           (ARS 1,100,000–1,400,000 at ~ARS 1,250/USD, June 2026 official BNA rate).
-          Velora&apos;s Customer Agent absorbs the majority of that function.
+          Velora&apos;s Customer Agent is designed to take on part of that function; no
+          savings have been measured.
         </p>
         <table style={s.table}>
           <thead>
             <tr>
               <th style={s.th}>Item</th>
               <th style={s.th}>Before (manual)</th>
-              <th style={s.th}>With Velora</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td style={s.td}>Dedicated sales/service staff</td>
               <td style={s.td}>1 FTE at USD 900–1,100/mo</td>
-              <td style={s.tdHighlight}>Oversight only</td>
             </tr>
             <tr>
               <td style={s.td}>WhatsApp order-taking &amp; payment chasing</td>
               <td style={s.td}>15–25 h/week (model estimate)</td>
-              <td style={s.tdHighlight}>&lt;2 h/week</td>
-            </tr>
-            <tr>
-              <td style={s.td}>SaaS cost</td>
-              <td style={s.td}>—</td>
-              <td style={s.td}>USD 79–149/month</td>
-            </tr>
-            <tr>
-              <td style={s.td}>Net monthly saving per location</td>
-              <td style={s.td}>—</td>
-              <td style={s.tdHighlight}>USD 700–900</td>
-            </tr>
-            <tr>
-              <td style={s.td}>Payback period</td>
-              <td style={s.td}>—</td>
-              <td style={s.tdHighlight}>&lt;3 days</td>
-            </tr>
-            <tr>
-              <td style={s.td}>Franchise math (5 locations)</td>
-              <td style={s.td}>5 FTE × USD 1,000 = USD 5,000/mo</td>
-              <td style={s.tdHighlight}>USD 149/mo — 97% reduction</td>
             </tr>
           </tbody>
         </table>
         <p style={s.cite}>
           Wage estimate: Argentine CCT full-time retail/admin rate, Ministerio de Trabajo 2025.
-          Exchange rate: ARS 1,250/USD (June 2026 official BNA). Hours/week: model estimate from
-          SMB operator interviews. Payback = plan cost ÷ monthly saving.
+          Exchange rate: ARS 1,250/USD (June 2026 official BNA). Hours/week: model estimate,
+          not a measurement.
         </p>
       </div>
 
@@ -196,18 +174,18 @@ export function BusinessMetricsSection() {
             TAM — LATAM B2B SaaS: $694B (directional, analyst consensus)
           </div>
           <div style={s.funnelBand("70%", "#34a853")}>
-            SAM — Argentine SMB retail &amp; wholesale: ~515,000 businesses × USD 39–79/mo ≈ USD 240M–490M ARR addressable
+            SAM — Argentine SMB retail &amp; wholesale: ~515,000 businesses
           </div>
           <div style={s.funnelBand("30%", "#fbbc04")}>
-            SOM Y1 — Mendoza pilot: 50 PyMEs/franchises × USD 79 (Negocio plan) → USD 47,400 ARR
+            SOM — Mendoza wholesale distributors (hypothetical beachhead, no customers yet)
           </div>
         </div>
         <p style={s.p}>
           Argentina has approximately 525,538 registered companies as of 2025, of which
           98% are SMEs. The retail and wholesale segment represents the majority of
           Argentine commercial activity, with commerce (retail, wholesale, repairs) growing
-          3.6% in 2025 according to INDEC national accounts. Velora&apos;s beachhead is
-          Mendoza wholesale distributors — a tractable pilot before national expansion.
+          3.6% in 2025 according to INDEC national accounts. A possible beachhead is
+          Mendoza wholesale distributors; nothing has been piloted yet.
         </p>
         <p style={s.cite}>
           Sources:{" "}
