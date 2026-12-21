@@ -1,7 +1,7 @@
 # Velora MercadoLibre Agent
 
 A2A v0.3.0 agent that bridges Velora (the offline platform) with the MercadoLibre marketplace.
-The company operator runs their physical store through Velora and sells on ML — this agent keeps both in sync.
+Designed for an operator who runs a physical store through Velora and also sells on ML — this agent keeps both in sync.
 
 ## Architecture
 
