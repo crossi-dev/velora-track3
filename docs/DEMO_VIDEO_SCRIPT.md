@@ -1,6 +1,8 @@
 # Velora — Demo Video Script
 ## Google AI Agents Challenge — Track 3
 
+> Historical contest snapshot (June 2026): 51 MCP tools and all-Gemini inference at the time. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini. `tools.somosvelora.com/api/mcp` is now a separate no-auth demo serving 50 tools.
+
 > NOTE — Draft storyboard kept for production history. The submitted video is v2 (≈2:56, English narration, Owner/Customer personas, 12-endpoint agent topology) — scene plan in `scripts/_contest-v2-plan.md`. Claims wording below is superseded by the final cut.
 
 **Final duration**: ≈2:56 (176 seconds, contest limit 180s)

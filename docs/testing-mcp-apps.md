@@ -1,5 +1,7 @@
 # Testing Velora's MCP tools and widgets
 
+> Snapshot from July 2026. `tools.somosvelora.com/api/mcp` is now a separate no-auth demo serving 50 tools over a fixed fictional dataset (tools with real side effects refuse to run), so the OAuth and production-data notes below no longer apply to it.
+
 Velora is a **remote** MCP server (`tools.somosvelora.com/api/mcp`), already
 deployed — this is simpler than the local-stdio-server workflow Anthropic's
 docs lead with, because there's no tunnel step. Sources: claude.com/docs/

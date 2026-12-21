@@ -1,5 +1,7 @@
 # `.env.cloudrun` template — Track 3 fully-activated configuration
 
+> Historical contest snapshot (June 2026): all-Gemini configuration at the time. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini.
+
 > Source-of-truth template for the env vars required to deploy Velora to Cloud Run with **all** Track 3 mandatory technologies turned on (ADK, Agent Engine, Vertex AI Search grounding, pgvector RAG).
 >
 > The actual `.env.cloudrun` is gitignored (contains secrets). Copy this template and fill in the values marked `<...>`. Operational setup scripts (deploy, Agent Engine registration, monitoring) live in the full development repository.

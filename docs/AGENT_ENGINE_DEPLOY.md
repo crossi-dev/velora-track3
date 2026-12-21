@@ -1,5 +1,7 @@
 # Vertex AI Agent Engine — deployment
 
+> Historical contest snapshot (June 2026): all-Gemini inference at the time. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini.
+
 > Closes the "Agent Engine missing" gap from `CONTEST_MANDATORY_TECH_AUDIT.md`. The same multi-agent system (Employee + Supervisor) that runs on Cloud Run is deployable to Vertex AI Agent Engine via a Python ADK adapter.
 
 ## Why both runtimes

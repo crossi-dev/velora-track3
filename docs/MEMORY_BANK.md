@@ -1,5 +1,7 @@
 # Memory Bank — Velora Supervisor Personal Memory
 
+> Historical contest snapshot (June 2026): the Supervisor ran on Gemini 2.5 Pro at the time. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini.
+
 ## What it is
 
 The Memory Bank persists **UX preferences and correction patterns** learned from the owner during chat sessions. The Supervisor (Gemini 2.5 Pro) retrieves the top-5 relevant memories before each turn and injects them into its context, enabling behaviour like "Owner prefers short answers" or "Owner corrected: don't show tables."
