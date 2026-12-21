@@ -1,50 +1,29 @@
 // GeminiCliSection — "Try it with Gemini CLI" block for the Track 3 judge page.
-// Shows judges how to connect Gemini CLI to Velora's live MCP server.
-//
-// The .gemini/settings.json config file lives in the repo root (both main and
-// snapshot) with the real demo tenant key so judges can clone and run immediately.
+// Shows how to connect Gemini CLI to Velora's public MCP demo. The demo needs no
+// API key; tools with real side effects are refused there and return isError.
 
 const CODE_SETTINGS = `{
   "mcpServers": {
     "velora": {
-      "httpUrl": "https://tools.somosvelora.com/api/mcp",
-      "headers": {
-        "X-API-Key": "<demo-key-in-repo-.gemini/settings.json>",
-        "X-Business-Id": "cmpow3rq70009s601j07xgmf0"
-      }
+      "httpUrl": "https://tools.somosvelora.com/api/mcp"
     }
   }
 }`;
 
-const CODE_QUICKSTART = `# Install Gemini CLI (requires Node 18+)
+const CODE_QUICKSTART = `# Install Gemini CLI (requires Node 20+)
 npm install -g @google/gemini-cli
 
 # One-time auth — run this first and complete the Google login prompt:
 gemini
 # (or: export GEMINI_API_KEY=<your-key-from-aistudio.google.com>)
 
-# Clone the public repo (settings.json with demo key is included)
-git clone https://github.com/crossi-dev/velora-track3
-cd velora-track3
+# Add the public Velora MCP demo (no API key needed):
+gemini mcp add --scope user --transport http velora https://tools.somosvelora.com/api/mcp
 
-# The .gemini/settings.json file already has the demo tenant key.
-# Run headless with auto-approve and Flash model:
-gemini --yolo -m gemini-2.5-flash -p "list the products in my catalog"
-
-# Or start interactive mode:
+# Then start interactive mode and try:
 gemini
-
-# Read-only queries to try:
-> list the products in my catalog
-> find the customer Carla in Velora
-> what's the current cash balance?`;
-
-const CODE_ONELINER = `# Alternative: add the MCP server directly (no clone needed)
-gemini mcp add velora \\
-  --transport http \\
-  --url https://tools.somosvelora.com/api/mcp \\
-  --header "X-API-Key: <get key from .gemini/settings.json>" \\
-  --header "X-Business-Id: cmpow3rq70009s601j07xgmf0"`;
+> validate this CUIT: 20-12345678-6
+> list the products in my catalog`;
 
 const s = {
   section: {
@@ -116,31 +95,27 @@ export function GeminiCliSection() {
       <span style={s.badge}>NEW — Judge Shortcut</span>
       <h2 style={s.h2}>Try it with Gemini CLI</h2>
       <p style={s.p}>
-        Velora&apos;s MCP server exposes 50 live tools (catalog, sales, payments, invoicing,
-        logistics) over StreamableHTTP. Any MCP-compatible client can connect. Gemini CLI is the
-        fastest way for a judge to run a live tool call in under 2 minutes.
+        Velora&apos;s public MCP demo needs no account and no API key. Any MCP-compatible client
+        can connect; Gemini CLI is a quick way to run a tool call against it. The demo at
+        tools.somosvelora.com serves 50 tools over fictional data.
       </p>
 
-      <span style={s.label}>Quick start (clone + run):</span>
+      <span style={s.label}>Quick start:</span>
       <pre style={s.pre}>{CODE_QUICKSTART}</pre>
 
       <span style={s.label}>
-        What&apos;s in <code>.gemini/settings.json</code> (included in the repo):
+        Or add it by hand in <code>~/.gemini/settings.json</code> (this repo&apos;s{" "}
+        <code>.gemini/settings.json</code> already has it):
       </span>
       <pre style={s.pre}>{CODE_SETTINGS}</pre>
 
-      <span style={s.label}>Alternative — add server directly without cloning:</span>
-      <pre style={s.pre}>{CODE_ONELINER}</pre>
-
       <div style={s.note}>
-        <strong>Demo tenant scope:</strong> The{" "}
-        <code>X-API-Key</code> in <code>.gemini/settings.json</code> is an HMAC-derived
-        key scoped to a single demo business — it cannot read or act on any other tenant.
-        Money-path tools (<code>register_sale</code>, <code>emit_invoice</code>) write to the live sandbox —
-        please keep it tidy for other judges.
+        <strong>Demo scope:</strong> The demo runs over fictional data. Tools with real side
+        effects (<code>register_sale</code>, <code>emit_invoice</code>, payments, WhatsApp) are
+        refused and return an explanatory error.
         Use <code>--yolo</code> to auto-approve tool calls and <code>-m gemini-2.5-flash</code> if
         your default model 404s on Vertex.
-        The live MCP endpoint is at{" "}
+        The public MCP endpoint is at{" "}
         <a
           href="https://tools.somosvelora.com/api/mcp"
           style={s.link}
@@ -149,7 +124,16 @@ export function GeminiCliSection() {
         >
           tools.somosvelora.com/api/mcp
         </a>
-        {" "}(source:{" "}
+        {" "}(demo source:{" "}
+        <a
+          href="https://github.com/crossi-dev/velora-mcp-demo"
+          style={s.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          crossi-dev/velora-mcp-demo
+        </a>
+        ; this repo&apos;s MCP server:{" "}
         <a
           href="https://github.com/crossi-dev/velora-track3/blob/main/src/lib/mcp/server.ts"
           style={s.link}

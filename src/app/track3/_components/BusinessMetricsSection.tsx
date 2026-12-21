@@ -211,15 +211,12 @@ export function BusinessMetricsSection() {
 
       {/* Google in the equation */}
       <div style={s.card}>
-        <p style={s.cardTitle}>Google always in the equation</p>
+        <p style={s.cardTitle}>Google in the equation</p>
         <p style={s.p}>
-          Whichever door the customer enters through — Claude, ChatGPT, Gemini, or the Velora
-          App — every action executes on Google Cloud: Gemini inference on Vertex AI, compute
-          on Cloud Run, distribution through Google Cloud Marketplace. Velora&apos;s
-          competitors&apos; AI surfaces become acquisition channels for Google compute. Every sale
-          registered via an external MCP client, every invoice emitted through a third-party
-          agent, every customer WhatsApp order — all routed through Vertex AI inference and
-          Cloud Run.
+          Velora&apos;s app and its WhatsApp agents run on Cloud Run. The Customer Agent and the
+          specialist agents use Gemini inference on Vertex AI. The Supervisor Agent is the
+          exception: it answers with Claude Haiku 5.5 through the Anthropic API first and falls
+          back to Gemini. Distribution through Google Cloud Marketplace is planned.
         </p>
       </div>
 

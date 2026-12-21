@@ -39,14 +39,13 @@ The Supervisor and its 8 sub-agents communicate over the **A2A protocol v0.3.0**
 
 ## Try it with Gemini CLI
 
-The fastest way for a judge to run a live Velora tool call:
+The fastest way to run a live Velora tool call. The public demo at `tools.somosvelora.com/api/mcp` needs no account and no API key; it serves 50 tools over fictional data.
 
 ```bash
-# Install Gemini CLI (requires Node 18+)
+# Install Gemini CLI (requires Node 20+)
 npm install -g @google/gemini-cli
 
-# Clone this repo — .gemini/settings.json ships pre-configured for the demo
-# tenant; you only need to drop in your own X-API-Key (see below)
+# Clone this repo — .gemini/settings.json ships pointed at the public demo
 git clone https://github.com/crossi-dev/velora-track3
 cd velora-track3
 
@@ -54,22 +53,18 @@ cd velora-track3
 gemini
 
 # Try these queries:
+# > validate this CUIT: 20-12345678-6
 # > list the products in my catalog
-# > register a sale of 2 "Mochila Urbana" at $15000 each
 # > what's the current cash balance?
 ```
 
 Alternatively, add the server without cloning:
 
 ```bash
-gemini mcp add velora \
-  --transport http \
-  --url https://somosvelora.com/api/mcp \
-  --header "X-API-Key: <request one at somosvelora.com>" \
-  --header "X-Business-Id: cmpow3rq70009s601j07xgmf0"
+gemini mcp add --scope user --transport http velora https://tools.somosvelora.com/api/mcp
 ```
 
-The `.gemini/settings.json` file at the repo root ships pre-configured with the public demo endpoint `tools.somosvelora.com/api/mcp` (50 tools) and the demo `X-Business-Id`, but **not** a real key — that field is a placeholder (`REPLACE_WITH_YOUR_X_API_KEY`), since this is a sanitized public snapshot and a real key is never committed. Request one at [somosvelora.com](https://somosvelora.com) and drop it in. Once set, the key authenticates against `somosvelora.com/api/mcp` (deployed server today: 62 registered / 61 live, private repo: 62 registered / 61 live; this snapshot's `src/lib/mcp/server.ts`: 49 tools, 48 live; `connect_tiendanube` is hidden until `TIENDANUBE_CLIENT_ID`/`TIENDANUBE_CLIENT_SECRET` env vars are configured — source: `src/lib/mcp/server.ts`). A demo key is HMAC-scoped to the public demo tenant only — it cannot read or act on any other business.
+**Demo scope:** the demo runs over a fixed, fictional dataset ("Almacén Demo SRL"); read tools label their output `[DEMO]`, and `validate_cuit` runs real logic. Tools with real side effects (`register_sale`, `emit_invoice`, payments, WhatsApp) are refused and return `isError: true` with an explanation; their schemas are the production ones. Demo source: [crossi-dev/velora-mcp-demo](https://github.com/crossi-dev/velora-mcp-demo). The production server at `somosvelora.com/api/mcp` requires authentication (deployed server today: 62 registered / 61 live, private repo; this snapshot's `src/lib/mcp/server.ts`: 49 tools, 48 live; `connect_tiendanube` is hidden until `TIENDANUBE_CLIENT_ID`/`TIENDANUBE_CLIENT_SECRET` env vars are configured — source: `src/lib/mcp/server.ts`).
 
 ## Local Development
 
