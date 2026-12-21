@@ -1,11 +1,7 @@
 {
   "mcpServers": {
     "velora": {
-      "httpUrl": "https://tools.somosvelora.com/api/mcp",
-      "headers": {
-        "X-API-Key": "REPLACE_WITH_YOUR_X_API_KEY",
-        "X-Business-Id": "cmpow3rq70009s601j07xgmf0"
-      }
+      "httpUrl": "https://tools.somosvelora.com/api/mcp"
     }
   }
 }

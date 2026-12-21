@@ -27,10 +27,13 @@ const REPO = "https://github.com/crossi-dev/velora-track3";
 
 // NOTE: when bumping Gemini models in src/lib/gemini-models.ts, update the
 // `detail` strings below so the public Track 3 page stays in sync.
+// The provider wording (detail strings and lede) describes the deployed system
+// and mirrors somosvelora.com/track3. The Supervisor's Claude Haiku path lives
+// in the deployed (private) repo; this snapshot's code is Gemini-only.
 const MANDATORY_TECH = [
   {
     label: "Vertex AI Gemini",
-    detail: "Gemini 2.5 Pro (Supervisor + the 8 A2A specialist sub-agents in production) · Gemini 2.5 Flash (Customer Agent; Onboarding; Companion — shelved) · Flash-Lite (classifier). Exclusive — no OpenAI/Anthropic in Velora's inference. Cloud Run env is the source of truth.",
+    detail: "Gemini 2.5 Pro (the 8 A2A specialist sub-agents; the Supervisor's ADK fallback) · Gemini 2.5 Flash (Customer Agent; Onboarding; Companion — shelved) · Flash-Lite (classifier). Not all inference is Gemini: the Supervisor answers with Claude Haiku 5.5 (Anthropic API) first, as plain text without tools, and falls back to Gemini on error or past a daily call cap. Cloud Run env is the source of truth.",
     proof: `${REPO}/blob/main/src/lib/adk/gemini-config.ts`,
   },
   {
@@ -239,8 +242,9 @@ export default function Track3SubmissionPage() {
           <p style={styles.lede}>
             A customer messages the business on WhatsApp. Velora&apos;s Customer Agent (Gemini 2.5 Flash
             via Vertex AI) sells, charges, invoices and ships — zero humans in the loop. The owner
-            directs everything from one chat; a Supervisor Agent (Gemini 2.5 Pro) watches every event
-            through an A2A bus and notifies the owner only when something matters. Supervisor · Customer Agent · 8 A2A specialist sub-agents · Onboarding — separated by a latency contract.
+            directs everything from one chat. Questions that need reasoning go to a Supervisor Agent:
+            Claude Haiku 5.5 via the Anthropic API answers first (text only, no tool calls), with
+            Gemini via ADK as fallback, able to delegate to the specialist sub-agents. Supervisor · Customer Agent · 8 A2A specialist sub-agents · Onboarding — separated by a latency contract.
           </p>
           <Link href="https://somosvelora.com" style={styles.cta}>
             Open the live demo →
