@@ -1,5 +1,7 @@
 # Velora — Architecture Reference
 
+> Historical contest snapshot (June 2026): 51 MCP tools behind HMAC auth and all-Gemini inference at the time. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini. `tools.somosvelora.com/api/mcp` is now a separate no-auth demo serving 50 tools.
+
 **Track 3: Refactor for Google Cloud Marketplace & Gemini Enterprise**  
 **Runtime region**: `southamerica-east1` (Cloud Run primary)
 

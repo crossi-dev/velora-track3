@@ -1,5 +1,7 @@
 # Contest Period Work — Google AI Agents Challenge Track 3
 
+> Historical contest snapshot (June 2026): 51 MCP tools and all-Gemini inference during the Contest Period. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini. `tools.somosvelora.com/api/mcp` is now a separate no-auth demo serving 50 tools.
+
 **Submission**: Velora — Refactor for Google Cloud Marketplace & Gemini Enterprise  
 **Contest Period**: April 22, 2026 → June 5, 2026 (per official rules); submission deadline extended to June 11, 2026 per organizer email  
 **Per email confirmation with contest organizer, April 29, 2026 (Option A approved)**

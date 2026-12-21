@@ -1,5 +1,7 @@
 # Velora — Vertex Agent Engine Deployment Guide
 
+> Historical contest snapshot (June 2026): all-Gemini inference at the time. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini.
+
 This guide walks through deploying Velora's multi-agent system (Employee + Supervisor)
 to Vertex AI Agent Engine using `agent-engine/deploy.py`.
 

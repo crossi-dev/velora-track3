@@ -1,5 +1,7 @@
 # Velora — Operational runbooks
 
+> Historical contest snapshot (June 2026): all-Gemini inference at the time, so R-02 and R-09 treat the Supervisor as a Gemini model. Since August 2026 the deployed Supervisor answers with Claude Haiku first (Anthropic API, text-only, no tools), with Gemini via ADK as fallback; every other agent stays on Gemini.
+
 > Diagnostic + remediation playbooks for the on-call (you) when alerting fires. Each runbook starts with the alert that triggered it, then walks through diagnosis → mitigation → root cause.
 
 ## Table of contents
