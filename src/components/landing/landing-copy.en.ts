@@ -15,7 +15,7 @@ export const defaultCopyEn: LandingCopy = {
     cta: "Start free",
   },
   hero: {
-    eyebrow: "We build MCP products with real UI — this is our flagship",
+    eyebrow: "Text is a bad interface. We build MCP products with real graphical UI — this is our flagship.",
     wordmark: "VELORA",
     verb: "Sell without being there.",
     tagline:
